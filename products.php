@@ -86,7 +86,7 @@ $products = $result->fetch_all(MYSQLI_ASSOC);
       <?php if (!empty($products)): ?>
         <?php foreach ($products as $product): ?>
           <div class="product-card">
-            <a href="product.php?id=<?php echo $product['id']; ?>">
+            <a href="product.php?slug=<?php echo urlencode($product['slug']); ?>">
               <img 
                 src="public/uploads/products/<?php echo !empty($product['primary_image']) ? htmlspecialchars($product['primary_image']) : 'default.png'; ?>" 
                 alt="<?php echo htmlspecialchars($product['name']); ?>"

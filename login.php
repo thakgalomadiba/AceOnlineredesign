@@ -45,20 +45,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <?php require 'public/partials/header.php'; ?>
 
-<div class="container">
-    <h1>Login</h1>
 
-    <?php if(isset($error)): ?>
-        <p style="color:red;"><?php echo $error; ?></p>
-    <?php endif; ?>
+<div class="auth-container">
+    <div class="auth-card">
 
-    <form method="POST">
-        <input type="email" name="email" placeholder="Email" required><br><br>
-        <input type="password" name="password" placeholder="Password" required><br><br>
-        <button type="submit" class="primary-btn">Login</button>
-    </form>
+        <h1>Welcome Back</h1>
+        <p class="auth-description">
+            Login to your Orvexa account.
+        </p>
 
-    <p>Don't have an account? <a href="register.php">Register here</a></p>
+        <?php if (isset($error)): ?>
+            <div class="auth-error">
+                <?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" class="auth-form">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                value="<?php echo htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit" class="primary-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Don't have an account?
+            <a href="register.php">Register here</a>
+        </p>
+
+    </div>
 </div>
+
 
 <?php require 'public/partials/footer.php'; ?>
