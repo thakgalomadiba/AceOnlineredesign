@@ -2,10 +2,10 @@
 require 'public/partials/db.php';
 include 'public/partials/header.php';
 
-// Get product ID from URL, e.g., product.php?id=1
-$productId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+// Get product slug from URL
+$productSlug = isset($_GET['slug']) ? trim($_GET['slug']) : '';
 
-if ($productId <= 0) {
+if ($productSlug === '') {
     header("Location: index.php");
     exit;
 }
@@ -24,20 +24,23 @@ SELECT
 FROM products p
 LEFT JOIN categories c ON p.category_id = c.id
 LEFT JOIN subcategories s ON p.subcategory_id = s.id
-WHERE p.id = ? AND p.is_active = 1
+WHERE p.slug = ? AND p.is_active = 1
 LIMIT 1
 ";
 
 $stmt = $conn->prepare($sqlProduct);
-$stmt->bind_param("i", $productId);
+$stmt->bind_param("s", $productSlug);
 $stmt->execute();
 $productResult = $stmt->get_result();
 $product = $productResult->fetch_assoc();
+
 
 if (!$product) {
     header("Location: index.php");
     exit;
 }
+
+$productId = $product['id'];
 
 // Fetch all product images
 $sqlImages = "SELECT image_path, is_primary FROM product_images WHERE product_id = ? ORDER BY sort_order ASC";
