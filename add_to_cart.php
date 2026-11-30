@@ -2,15 +2,19 @@
 session_start();
 require 'public/partials/db.php';
 
-// =======================
-// TEMP: fake logged-in user for testing
-// Remove this later once login works properly
-// =======================
+// Require authenticated customer
 if (!isset($_SESSION['customer_id'])) {
-    $_SESSION['customer_id'] = 1;
+    header("Location: login.php");
+    exit;
 }
 
 $customerId = (int) $_SESSION['customer_id'];
+
+// Only accept POST requests
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: products.php");
+    exit;
+}
 
 // =======================
 // Get product ID

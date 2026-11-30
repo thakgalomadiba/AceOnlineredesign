@@ -53,35 +53,7 @@ if ($productResult && $productResult->num_rows > 0) {
   </div>
 </section>
 
-<!-- CATEGORY GRID -->
-<section class="home-categories container">
-  <div class="section-heading">
-    <h2>Shop By Category</h2>
-    <a href="products.php" class="view-all-link">Browse All</a>
-  </div>
 
-  <?php if (!empty($categories)): ?>
-    <ul class="category-grid" id="category-list">
-      <?php foreach ($categories as $category): ?>
-        <li class="category-card">
-          <a href="products.php?category=<?= urlencode($category['slug']) ?>">
-            <img 
-              src="<?= htmlspecialchars($category['image_url'] ?: 'uploads/categories/default.jpg') ?>" 
-              alt="<?= htmlspecialchars($category['name']) ?>"
-              loading="lazy"
-              onerror="this.src='uploads/categories/default.jpg';"
-            >
-            <h3><?= htmlspecialchars($category['name']) ?></h3>
-          </a>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-  <?php else: ?>
-    <div class="empty-state">
-      <p>No categories available yet.</p>
-    </div>
-  <?php endif; ?>
-</section>
 
 <!-- FEATURED PRODUCTS -->
 <section class="featured-products container">
@@ -114,6 +86,36 @@ if ($productResult && $productResult->num_rows > 0) {
   <?php else: ?>
     <div class="empty-state">
       <p>No featured products available yet.</p>
+    </div>
+  <?php endif; ?>
+</section>
+
+<!-- CATEGORY GRID -->
+<section class="home-categories container">
+  <div class="section-heading">
+    <h2>Shop By Category</h2>
+    <a href="products.php" class="view-all-link">Browse All</a>
+  </div>
+
+  <?php if (!empty($categories)): ?>
+    <ul class="category-grid" id="category-list">
+      <?php foreach ($categories as $category): ?>
+        <li class="category-card">
+          <a href="products.php?category=<?= urlencode($category['slug']) ?>">
+            <img 
+              src="<?= htmlspecialchars($category['image_url'] ?: 'uploads/categories/default.jpg') ?>" 
+              alt="<?= htmlspecialchars($category['name']) ?>"
+              loading="lazy"
+              onerror="this.src='uploads/categories/default.jpg';"
+            >
+            <h3><?= htmlspecialchars($category['name']) ?></h3>
+          </a>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  <?php else: ?>
+    <div class="empty-state">
+      <p>No categories available yet.</p>
     </div>
   <?php endif; ?>
 </section>
