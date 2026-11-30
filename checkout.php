@@ -142,45 +142,113 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($productsInCart)) {
 }
 ?>
 
-<div class="container">
-    <h1>Checkout</h1>
+
+<div class="container checkout-page">
+
+    <div class="checkout-heading">
+        <h1>Checkout</h1>
+        <p>Review your order before confirming your purchase.</p>
+    </div>
 
     <?php if ($orderSuccess): ?>
-        <p style="color:green;">Thank you! Your order has been placed successfully.</p>
-        <p><strong>Order Number:</strong> <?= htmlspecialchars($orderNumber) ?></p>
-        <a href="products.php" class="primary-btn">Continue Shopping</a>
+
+        <div class="checkout-success">
+            <div class="success-icon">✓</div>
+            <h2>Order placed successfully!</h2>
+            <p>Thank you for shopping with Orvexa.</p>
+
+            <div class="success-order-number">
+                <span>Order Number</span>
+                <strong><?= htmlspecialchars($orderNumber) ?></strong>
+            </div>
+
+            <a href="products.php" class="checkout-place-order">
+                Continue Shopping
+            </a>
+        </div>
 
     <?php elseif (!empty($productsInCart)): ?>
-        <table class="cart-table">
-            <thead>
-                <tr>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Qty</th>
-                    <th>Subtotal</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($productsInCart as $item): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($item['name']) ?></td>
-                        <td>R<?= number_format($item['price'], 2) ?></td>
-                        <td><?= $item['quantity'] ?></td>
-                        <td>R<?= number_format($item['subtotal'], 2) ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
 
-        <h3>Total: R<?= number_format($total, 2) ?></h3>
+        <div class="checkout-layout">
 
-        <form method="POST">
-            <button type="submit" class="primary-btn">Place Order</button>
-        </form>
+            <section class="checkout-order">
+
+                <h2>Order Details</h2>
+
+                <div class="checkout-products">
+
+                    <?php foreach ($productsInCart as $item): ?>
+
+                        <div class="checkout-product">
+
+                            <div class="checkout-product-info">
+                                <h3><?= htmlspecialchars($item['name']) ?></h3>
+                                <p>Quantity: <?= $item['quantity'] ?></p>
+                            </div>
+
+                            <div class="checkout-product-price">
+                                R<?= number_format($item['subtotal'], 2) ?>
+                            </div>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+                <a href="cart.php" class="checkout-back">
+                    ← Return to Cart
+                </a>
+
+            </section>
+
+            <aside class="checkout-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="checkout-summary-row">
+                    <span>Subtotal</span>
+                    <strong>R<?= number_format($total, 2) ?></strong>
+                </div>
+
+                <div class="checkout-summary-row">
+                    <span>Shipping</span>
+                    <strong>Free</strong>
+                </div>
+
+                <div class="checkout-summary-total">
+                    <span>Total</span>
+                    <strong>R<?= number_format($total, 2) ?></strong>
+                </div>
+
+                <form method="POST">
+                    <button type="submit" class="checkout-place-order">
+                        Place Order
+                    </button>
+                </form>
+
+                <p class="checkout-secure-note">
+                    Your order will be recorded securely.
+                </p>
+
+            </aside>
+
+        </div>
 
     <?php else: ?>
-        <p>Your cart is empty. <a href="products.php">Go back to shop</a>.</p>
+
+        <div class="checkout-empty">
+            <h2>Your cart is empty</h2>
+            <p>Add some products before proceeding to checkout.</p>
+
+            <a href="products.php" class="checkout-place-order">
+                Explore Products
+            </a>
+        </div>
+
     <?php endif; ?>
+
 </div>
+
 
 <?php include 'public/partials/footer.php'; ?>
